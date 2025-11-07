@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kindred - The All-in-One OS for your HOA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Dark, warm background */
+            background-color: #1a1816;
+            background-image: radial-gradient(circle at center, #2a2724 0%, #1a1816 70%);
+        }
+
+        /* Container for the 3D scene */
+        .scene {
+            perspective: 1000px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Rotates the entire group of slices */
+        .pie-container {
+            transform-style: preserve-3d;
+            animation: slowRotate 30s infinite linear;
+            position: relative;
+        }
+
+        /* Base style for each floating slice */
+        .slice {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            position: absolute;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* This creates the 3D "thickness" of the slice */
+        .slice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            transform: translateZ(-30px); /* The "thickness" */
+            opacity: 0.8;
+        }
+        
+        /* Label for each slice */
+        .label {
+            color: white;
+            font-size: 1.125rem; /* 18px */
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            /* Un-does the parent rotation to face the camera */
+            transform: rotateX(-60deg) translateZ(25px);
+            white-space: nowrap;
+        }
+
+        /* --- Slice Specifics --- */
+
+        /* Slice 1: Communications (Muted Blue) */
+        .slice-1 {
+            background: #4A76A8;
+            animation: float 8s infinite ease-in-out;
+            transform: translateZ(100px) rotateX(60deg);
+        }
+        .slice-1::before { background: #3A5D84; }
+
+        /* Slice 2: Financials (Muted Green) */
+        .slice-2 {
+            background: #4A9D7E;
+            animation: float 10s infinite ease-in-out;
+            animation-delay: -2s;
+            transform: translateZ(0px) rotateX(60deg);
+        }
+        .slice-2::before { background: #3B7D65; }
+        
+        /* Slice 3: Admin (Muted Gold) */
+        .slice-3 {
+            background: #B98B4E;
+            animation: float 9s infinite ease-in-out;
+            animation-delay: -4s;
+            transform: translateZ(-100px) rotateX(60deg);
+        }
+        .slice-3::before { background: #946F3E; }
+
+        /* Slice 4: Compliance (Muted Red) */
+        .slice-4 {
+            background: #A95C5C;
+            animation: float 11s infinite ease-in-out;
+            animation-delay: -6s;
+            transform: translateZ(-200px) rotateX(60deg);
+        }
+        .slice-4::before { background: #874A4A; }
+
+
+        /* --- Animations --- */
+        
+        /* Base floating animation */
+        @keyframes float {
+            0% { transform: translateZ(100px) rotateX(60deg) translateY(0px); }
+            50% { transform: translateZ(120px) rotateX(60deg) translateY(-20px); }
+            100% { transform: translateZ(100px) rotateX(60deg) translateY(0px); }
+        }
+        
+        /* Per-slice animations to keep their Z-position */
+        .slice-2 { animation-name: float2; }
+        @keyframes float2 {
+            0% { transform: translateZ(0px) rotateX(60deg) translateY(0px); }
+            50% { transform: translateZ(-20px) rotateX(60deg) translateY(-20px); }
+            100% { transform: translateZ(0px) rotateX(60deg) translateY(0px); }
+        }
+
+        .slice-3 { animation-name: float3; }
+        @keyframes float3 {
+            0% { transform: translateZ(-100px) rotateX(60deg) translateY(0px); }
+            50% { transform: translateZ(-120px) rotateX(60deg) translateY(-20px); }
+            100% { transform: translateZ(-100px) rotateX(60deg) translateY(0px); }
+        }
+
+        .slice-4 { animation-name: float4; }
+        @keyframes float4 {
+            0% { transform: translateZ(-200px) rotateX(60deg) translateY(0px); }
+            50% { transform: translateZ(-220px) rotateX(60deg) translateY(-20px); }
+            100% { transform: translateZ(-200px) rotateX(60deg) translateY(0px); }
+        }
+        
+        /* Main rotation for the whole scene */
+        @keyframes slowRotate {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        /* Style for the CTA Button */
+        .cta-button {
+            background-color: #ffffff;
+            color: #1a1816; /* Dark background color */
+            padding: 0.75rem 1.75rem; /* 12px 28px */
+            border-radius: 0.5rem; /* 8px */
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1.5rem; /* 24px */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .cta-button:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.15);
+        }
+
+    </style>
+</head>
+<body class="text-neutral-300 h-screen w-full relative overflow-hidden">
+
+    <header class="absolute top-0 left-0 w-full p-6 sm:p-10 z-20">
+        <div class="text-xl sm:text-2xl font-bold tracking-tighter text-white">
+            Kindred
+        </div>
+    </header>
+
+    <div class="absolute inset-0 z-0">
+        <div class="scene">
+            <div class="pie-container">
+                <div class="slice slice-1">
+                    <span class="label">Communications</span>
+                </div>
+                <div class="slice slice-2">
+                    <span class="label">Financials</span>
+                </div>
+                <div class="slice slice-3">
+                    <span class="label">Admin</span>
+                </div>
+                <div class="slice slice-4">
+                    <span class="label">Compliance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="absolute inset-0 z-10 flex items-center justify-center p-6">
+        <div class="max-w-xl text-center flex flex-col items-center">
+            
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight tracking-tighter">
+                Stop drowning in HOA admin.
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-neutral-300 max-w-lg mt-4">
+                Kindred is the all-in-one OS for your HOA. Streamline comms, simplify financials, and manage compliance from one sleek, modern platform.
+            </p>
+            
+            <a href="#" class="cta-button">
+                Get Your Free Demo
+            </a>
+
+        </div>
+    </main>
+
+</body>
+</html>
